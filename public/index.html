@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matome Railway Server</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <aside class="side">
+    <div class="brand"><span>M</span><strong>Matome Server</strong><small>Railway one-click</small></div>
+    <button data-panel="sources" class="active">サイト登録</button>
+    <button data-panel="articles">記事管理</button>
+    <button data-panel="site">公開ページ</button>
+    <button data-panel="ads">広告管理</button>
+  </aside>
+  <main>
+    <header class="top">
+      <div>
+        <p>Railway server edition</p>
+        <h1>ブラウザを閉じても自動取得</h1>
+      </div>
+      <button id="refreshAll">全サイト更新</button>
+    </header>
+
+    <section id="panel-sources" class="panel active">
+      <form id="sourceForm" class="card">
+        <h2>まとめサイトURLを登録</h2>
+        <input id="sourceUrl" type="url" placeholder="https://newser.cc/" required>
+        <div class="grid">
+          <input id="sourceName" placeholder="サイト名">
+          <input id="sourceCategory" placeholder="カテゴリ" value="総合">
+          <select id="sourceLimit">
+            <option>10</option><option selected>20</option><option>30</option><option>50</option><option>100</option><option>300</option>
+          </select>
+          <select id="sourceRank"><option value="1">通常</option><option value="2" selected>注目</option><option value="3">人気</option></select>
+        </div>
+        <label class="check"><input id="sourceAuto" type="checkbox" checked> 自動取得ON</label>
+        <button type="submit">記事候補を取得</button>
+        <p id="status">登録済みサイトはサーバー側で定期取得します。</p>
+      </form>
+      <div class="card">
+        <h2>記事候補</h2>
+        <button id="importCandidates">選択を追加</button>
+        <div id="candidateList"></div>
+      </div>
+      <div class="card wide">
+        <h2>登録済みサイト</h2>
+        <div id="sourceList"></div>
+      </div>
+    </section>
+
+    <section id="panel-articles" class="panel">
+      <form id="articleForm" class="card">
+        <h2>記事を手動追加</h2>
+        <input id="articleUrl" type="url" placeholder="記事URL" required>
+        <input id="articleTitle" placeholder="タイトル" required>
+        <div class="grid">
+          <input id="articleSite" placeholder="サイト名">
+          <input id="articleCategory" placeholder="カテゴリ" value="総合">
+          <input id="articleImage" placeholder="画像URL">
+          <select id="articleRank"><option value="1">通常</option><option value="2">注目</option><option value="3">人気</option></select>
+        </div>
+        <textarea id="articleDescription" placeholder="説明文"></textarea>
+        <button type="submit">保存</button>
+      </form>
+      <div class="card"><h2>登録記事</h2><div id="articleList"></div></div>
+    </section>
+
+    <section id="panel-site" class="panel">
+      <div id="publicSite"></div>
+    </section>
+
+    <section id="panel-ads" class="panel">
+      <form id="adForm" class="card">
+        <h2>広告枠</h2>
+        <input id="adName" placeholder="広告名" required>
+        <div class="grid">
+          <select id="adPlacement"><option value="top">記事上</option><option value="middle">記事中</option><option value="bottom">記事下</option><option value="sidebar">サイドバー</option></select>
+          <select id="adSize"><option>responsive</option><option>300x250</option><option>336x280</option><option>728x90</option><option>970x250</option><option>320x100</option><option>320x50</option><option>160x600</option></select>
+        </div>
+        <textarea id="adCode" placeholder="AdSenseコード"></textarea>
+        <button type="submit">広告を保存</button>
+      </form>
+      <div class="card"><h2>広告一覧</h2><div id="adList"></div></div>
+    </section>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
